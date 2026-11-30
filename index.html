@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operação Baterias — O Mistério das Baterias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080B12;--pet:#0B1424;--tec:#142A45;--cy:#00D9FF;--gr:#36F5A5;--ice:#EAF3FA;--mut:#8293A7;--am:#FFB547;--rd:#FF5364;
+--line:rgba(0,217,255,.18);--glow:0 0 24px rgba(0,217,255,.18);--g-panel:linear-gradient(160deg,rgba(20,42,69,.65),rgba(11,20,36,.9));
+--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:72px;--r:14px;--t:.25s cubic-bezier(.2,.7,.2,1);
+--f-t:'Space Grotesk',system-ui,sans-serif;--f-b:'Inter',system-ui,sans-serif;--f-m:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:radial-gradient(900px 500px at 80% -10%,rgba(0,217,255,.10),transparent),radial-gradient(700px 500px at -10% 40%,rgba(20,42,69,.55),transparent),var(--bg);color:var(--ice);font:400 16px/1.6 var(--f-b);min-height:100vh}
+h1,h2,h3{font-family:var(--f-t);line-height:1.1;letter-spacing:-.02em}
+.num{font-family:var(--f-m)}.mut{color:var(--mut)}
+a,button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.wrap{max-width:1200px;margin:auto;padding:0 var(--s3)}
+header{position:sticky;top:0;z-index:20;background:rgba(8,11,18,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:var(--s3);height:64px}
+.logo{font:700 18px var(--f-t);letter-spacing:.04em}.logo i{color:var(--cy);font-style:normal}
+.case{font:12px var(--f-m);color:var(--mut);border-left:1px solid var(--line);padding-left:var(--s2)}
+.status{margin-left:auto;display:flex;align-items:center;gap:8px;font:12px var(--f-m);color:var(--gr)}
+.status b{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+nav{display:flex;gap:4px}
+nav a{padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--mut);font-size:14px;transition:var(--t)}
+nav a:hover{color:var(--ice)}nav a.on{color:var(--cy);background:rgba(0,217,255,.08)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--cy),var(--gr));box-shadow:0 0 10px var(--cy)}
+section{padding:var(--s5) 0 var(--s4)}
+.hero{display:grid;grid-template-columns:1fr 1.25fr;gap:var(--s4);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,68px);font-weight:700;background:linear-gradient(120deg,var(--ice) 35%,var(--cy));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.sub{margin:var(--s2) 0 var(--s3);color:var(--mut);max-width:46ch}
+.panel{background:var(--g-panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.04);padding:var(--s3)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s2)}
+.kpi{padding:var(--s2);border:1px solid var(--line);border-radius:10px;background:rgba(8,11,18,.5)}
+.kpi small{display:block;color:var(--mut);font-size:12px}
+.kpi b{font:500 26px var(--f-m);color:var(--ice)}.kpi em{font:11px var(--f-m);color:var(--mut);font-style:normal;margin-left:6px;letter-spacing:.04em}
+.btn{border:1px solid var(--cy);background:rgba(0,217,255,.08);padding:9px 16px;border-radius:9px;cursor:pointer;transition:var(--t);color:var(--cy)}
+.btn:hover{background:var(--cy);color:var(--bg);box-shadow:var(--glow)}.btn:active{transform:scale(.97)}
+.rig{position:relative;padding:var(--s2)}.rig svg{width:100%;height:auto;display:block}
+.rig .bar{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s1);font:12px var(--f-m);color:var(--mut)}
+.legend{display:flex;gap:var(--s2);flex-wrap:wrap}.legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:var(--s1)}.lead{color:var(--mut);max-width:62ch;margin-bottom:var(--s4)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:var(--s3)}
+.card{text-align:left;cursor:pointer;position:relative;overflow:hidden;transition:var(--t);display:flex;flex-direction:column;gap:var(--s1)}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--cy);box-shadow:0 12px 40px rgba(0,217,255,.14)}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(260px 140px at var(--mx,50%) var(--my,0),rgba(0,217,255,.14),transparent);opacity:0;transition:var(--t)}
+.card:hover:before{opacity:1}
+.card .id{font:12px var(--f-m);color:var(--cy)}.card h3{font-size:21px}.card p{color:var(--mut);font-size:14px}
+.tag{align-self:flex-start;font:11px var(--f-m);padding:2px 8px;border-radius:99px;border:1px solid var(--c,var(--cy));color:var(--c,var(--cy))}
+.meter{height:6px;background:rgba(255,255,255,.07);border-radius:9px;overflow:hidden;margin-top:auto}
+.meter i{display:block;height:100%;width:0;background:var(--c,var(--cy));transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.card .go{font-size:13px;color:var(--cy);margin-top:6px}
+dialog{background:var(--pet);color:var(--ice);border:1px solid var(--cy);border-radius:var(--r);max-width:640px;width:calc(100% - 32px);padding:var(--s4);box-shadow:0 0 80px rgba(0,217,255,.2)}
+dialog::backdrop{background:rgba(8,11,18,.78);backdrop-filter:blur(4px)}
+dialog[open]{animation:in .35s cubic-bezier(.2,.7,.2,1)}@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+dialog h3{font-size:28px;margin:6px 0 var(--s2)}dialog p{margin-bottom:var(--s2);color:#c5d3e0}
+dialog .fact{border-left:2px solid var(--am);padding-left:var(--s2);color:var(--ice)}
+.lab{display:grid;grid-template-columns:340px 1fr;gap:var(--s3)}
+.ctl{margin-bottom:var(--s3)}.ctl label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}.ctl label b{font:500 14px var(--f-m);color:var(--cy)}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--cy) var(--p,50%),rgba(255,255,255,.1) var(--p,50%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ice);border:3px solid var(--cy);box-shadow:0 0 12px var(--cy);transition:var(--t)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ice);border:3px solid var(--cy)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.chart h3{font-size:16px;margin-bottom:4px}.chart svg{width:100%;height:auto;display:block}
+.chart .alert{font:12px var(--f-m);margin-top:6px;min-height:18px}
+.note{margin-top:var(--s3);padding:var(--s2);border:1px dashed rgba(255,181,71,.4);border-radius:10px;color:#e8c58f;background:rgba(255,181,71,.05);font-size:13px}
+footer{border-top:1px solid var(--line);padding:var(--s4) 0;color:var(--mut);font-size:13px}.cred{margin-top:var(--s1);font:500 14px var(--f-t);color:var(--ice)}.team{margin-top:var(--s2);display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}.team ul{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none;margin:0}.team li{padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:rgba(0,217,255,.05);color:var(--ice);font-size:13px;transition:var(--t)}.team li:hover{border-color:var(--cy);box-shadow:var(--glow)}
+.cred:before{content:"";display:inline-block;width:20px;height:2px;margin-right:10px;vertical-align:middle;background:linear-gradient(90deg,var(--cy),var(--gr))}
+.ax{stroke:rgba(130,147,167,.25);stroke-width:1}.tx{fill:var(--mut);font:10px var(--f-m)}
+.ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.draw .ln{animation:dr 1.4s ease-out}@keyframes dr{from{stroke-dashoffset:1}}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(0,217,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,217,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 75%)}
+section+section{position:relative}section+section:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.rig{overflow:hidden}.rig:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--cy),transparent);opacity:.3;animation:scan 7s linear infinite;pointer-events:none}
+@keyframes scan{from{top:6%}to{top:92%}}
+#ca{animation:bc 4.5s ease-in-out infinite}#an{animation:bg 4.5s ease-in-out 2.2s infinite}#sei{animation:sp 3s ease-in-out infinite}
+@keyframes bc{50%{filter:drop-shadow(0 0 12px rgba(0,217,255,.55))}}@keyframes bg{50%{filter:drop-shadow(0 0 12px rgba(0,217,255,.4))}}@keyframes sp{50%{opacity:.55}}
+#wire{stroke-dasharray:4 10;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-14}}
+.dot{animation:dp 1.8s ease-in-out infinite}@keyframes dp{50%{r:5.5;opacity:.5}}
+.area{animation:fi 1s ease-out}@keyframes fi{from{opacity:0}}
+.btn{position:relative;overflow:hidden}.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.25),transparent 70%);transform:translateX(-120%);transition:transform .6s}.btn:hover:before{transform:translateX(120%)}
+.meter i{background:linear-gradient(90deg,transparent,var(--c));box-shadow:0 0 10px var(--c)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+@media(max-width:900px){.hero,.lab,.charts{grid-template-columns:1fr}.case{display:none}nav a{padding:6px 8px;font-size:13px}.status{display:none}}
+@media(max-width:560px){header .wrap{gap:8px}.logo{font-size:14px}.kpi b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="wrap">
+<div class="logo">OPERAÇÃO <i>BATERIAS</i></div><div class="case">Caso 001 · Íons de lítio</div>
+<nav aria-label="Capítulos"><a href="#caso" class="on">Caso</a><a href="#evidencias">Evidências</a><a href="#lab">Laboratório</a><a href="#metodo">Método</a></nav>
+<div class="status"><b></b>Simulação ativa</div></div><div id="prog"></div></header>
+
+<main class="wrap">
+<section id="caso"><div class="hero"><div>
+<h1>O Mistério das Baterias</h1>
+<p class="sub">Uma investigação sobre os processos químicos invisíveis que reduzem a vida útil das baterias de íons de lítio.</p>
+<div class="kpis" aria-live="polite">
+<div class="kpi"><small>Saúde da bateria</small><b id="k-soh">—</b><em>SIMULADO</em></div>
+<div class="kpi"><small>Ciclos de carga</small><b id="k-cyc">—</b><em>SIMULADO</em></div>
+<div class="kpi"><small>Capacidade disponível</small><b id="k-cap">—</b><em>SIMULADO</em></div>
+<div class="kpi"><small>Resistência interna</small><b id="k-res">—</b><em>ESTIMADO</em></div></div></div>
+<div class="panel rig"><svg id="rig" viewBox="0 0 800 380" role="img" aria-label="Célula de íons de lítio animada: íons de lítio atravessam o eletrólito e elétrons percorrem o circuito externo">
+<defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#142A45"/><stop offset="1" stop-color="#1c3a5e"/></linearGradient>
+<linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#1c3a5e"/><stop offset="1" stop-color="#142A45"/></linearGradient></defs>
+<path id="wire" d="M225 150V70H575V150" fill="none" stroke="#00D9FF" stroke-opacity=".5" stroke-width="2"/>
+<rect x="355" y="46" width="90" height="48" rx="8" fill="#0B1424" stroke="#00D9FF" stroke-opacity=".6"/><text x="400" y="75" text-anchor="middle" class="tx" style="font-size:12px">CARGA</text>
+<rect x="130" y="150" width="540" height="200" rx="14" fill="#0B1424" stroke="#00D9FF" stroke-opacity=".45"/>
+<rect id="an" x="145" y="165" width="160" height="170" rx="6" fill="url(#ga)" stroke="#00D9FF" stroke-opacity=".35"/>
+<rect id="sei" x="305" y="165" width="6" height="170" fill="#FFB547"/>
+<rect id="ca" x="495" y="165" width="160" height="170" rx="6" fill="url(#gc)" stroke="#00D9FF" stroke-opacity=".5"/>
+<line x1="400" y1="160" x2="400" y2="340" stroke="#8293A7" stroke-dasharray="4 4"/>
+<text x="225" y="250" text-anchor="middle" class="tx">ÂNODO · grafite</text><text x="575" y="250" text-anchor="middle" class="tx">CÁTODO · óxido metálico</text>
+<text x="400" y="365" text-anchor="middle" class="tx">eletrólito + separador</text>
+<text id="seilab" x="308" y="152" text-anchor="middle" class="tx" fill="#FFB547" style="fill:#FFB547">SEI</text>
+<g id="ions"></g><g id="els"></g></svg>
+<div class="bar"><div class="legend"><span style="--c:#00D9FF">Li⁺ no eletrólito</span><span style="--c:#36F5A5">elétrons no circuito</span><span style="--c:#FFB547">camada SEI</span></div>
+<button class="btn" id="dir" aria-pressed="false">Modo: descarga</button></div></div></div></section>
+
+<section id="evidencias"><h2>Evidências</h2><p class="lead">Seis pistas explicam por que uma bateria perde capacidade. Abra cada uma para ver o mecanismo.</p><div class="cards" id="cards"></div></section>
+
+<section id="lab"><h2>Laboratório interativo</h2><p class="lead">Ajuste as condições de uso e veja a bateria simulada responder. É um modelo didático, não uma previsão de vida útil.</p>
+<div class="lab"><div class="panel" id="ctls"></div>
+<div class="charts">
+<div class="panel chart"><h3>Capacidade relativa (%)</h3><svg id="c1" viewBox="0 0 320 200"></svg><div class="alert" id="a1"></div></div>
+<div class="panel chart"><h3>Resistência interna (mΩ)</h3><svg id="c2" viewBox="0 0 320 200"></svg><div class="alert" id="a2"></div></div>
+<div class="panel chart"><h3>Origem da degradação</h3><svg id="c3" viewBox="0 0 320 200"></svg></div>
+<div class="panel chart"><h3>Comparação entre cenários</h3><svg id="c4" viewBox="0 0 320 200"></svg><div class="legend" id="lg4" style="font-size:11px"></div></div>
+</div></div>
+<div class="note">Modelo semi-empírico simplificado, com coeficientes ilustrativos. Não representa nenhuma célula real nem prevê vida útil.</div></section>
+
+<section id="metodo"><h2>Método e limites</h2><p class="lead">Todos os números desta página são simulados. A perda de capacidade soma um termo de envelhecimento calendárico (raiz do tempo, acelerado por temperatura e estado de carga) e um termo cíclico (proporcional aos ciclos e à profundidade de descarga). A resistência cresce com a perda de capacidade e piora em baixas temperaturas. Para conclusões reais, use dados medidos da sua célula.</p><div class="panel" style="max-width:760px"><span class="num" style="color:var(--cy);font-size:12px">DADOS REAIS · FONTE</span><h3 style="font-size:20px;margin:6px 0 var(--s1)">Base de envelhecimento da NASA</h3><p class="mut" style="font-size:14px">Medições do NASA Ames Prognostics Center of Excellence em células comerciais de íons de lítio 18650, ensaiadas em câmara climática com ciclos de carga, descarga e espectroscopia de impedância. A capacidade nominal é de 2 Ah e o ensaio termina com 30% de perda (1,4 Ah). Também são medidas a resistência do eletrólito (Re) e a de transferência de carga (Rct). A referência de 2 Ah e o critério de 30% usados nesta página vêm dessa base; as curvas do laboratório continuam sendo modelo simulado.</p><p style="font-size:13px;margin-top:var(--s1)"><a href="https://c3.nasa.gov/dashlink/resources/133/" target="_blank" rel="noopener" style="color:var(--cy)">NASA Dashlink: Li-ion Battery Aging Datasets</a> <span class="mut num">· DOI 10.21227/p4st-2305 (cópia IEEE DataPort)</span></p></div></section>
+</main>
+<footer><div class="wrap"><div>Operação Baterias · material educativo · dados simulados</div><div class="cred">Créditos: Vanessa Scrocaro</div><div class="team"><span class="mut">Integrantes do grupo</span><ul><li>João</li><li>Enzo</li><li>Marassa</li><li>Samuel</li><li>Adhrian</li></ul></div></div></footer>
+<dialog id="dlg"><div id="dbody"></div><button class="btn" id="dx">Fechar</button></dialog>
+
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+/* ---------- modelo ---------- */
+const P={T:25,n:300,dod:80,soc:80,days:180};
+function loss(p,n){const f=2**((p.T-25)/10),cal=.0018*Math.sqrt(p.days)*f*(.6+.8*p.soc/100),cyc=8e-5*n*(.4+1.2*p.dod/100)*2**((p.T-25)/20),cold=p.T<10?(10-p.T)*4e-5*n:0;return{cal,cyc,cold,tot:Math.min(.6,cal+cyc+cold)}}
+const res=(p,L)=>24*(1+2.2*L.tot*(1+(p.T<10?(10-p.T)/10:0)));
+const curve=(p,fn)=>Array.from({length:21},(_,i)=>fn(loss(p,i*100)));
+/* ---------- bateria animada ---------- */
+const ions=$('#ions'),els=$('#els');let mode=1,SP=1;const I=[],E=[];
+for(let i=0;i<16;i++)I.push({c:el('circle',{r:5,fill:'#00D9FF',style:'filter:drop-shadow(0 0 4px #00D9FF)'},ions),t:Math.random(),y:175+Math.random()*150,v:.12+Math.random()*.08});
+const wire=$('#wire'),WL=wire.getTotalLength();
+for(let i=0;i<12;i++)E.push({c:el('circle',{r:3.5,fill:'#36F5A5'},els),t:i/12});
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1e3);last=now;
+for(const o of I){o.t=(o.t+mode*o.v*SP*dt+1)%1;o.c.setAttribute('cx',312+o.t*176+Math.sin(o.t*20+o.y)*3);o.c.setAttribute('cy',o.y)}
+for(const o of E){o.t=(o.t+mode*.1*SP*dt+1)%1;const pt=wire.getPointAtLength(o.t*WL);o.c.setAttribute('cx',pt.x);o.c.setAttribute('cy',pt.y)}
+!RM&&requestAnimationFrame(frame)}
+RM?[...I,...E].forEach((o,i)=>{o.t=i/16;frame(0)}):requestAnimationFrame(frame);
+$('#dir').onclick=e=>{mode=-mode;e.target.textContent='Modo: '+(mode>0?'descarga':'carga');e.target.setAttribute('aria-pressed',mode<0);RM&&frame(0)};
+/* ---------- gráficos ---------- */
+function plot(svg,series,o){svg.innerHTML='';const W=320,H=200,m={l:34,r:8,t:8,b:22};
+const ys=series.flatMap(s=>s.d),lo=o.min??Math.min(...ys),hi=o.max??Math.max(...ys),sx=i=>m.l+i/20*(W-m.l-m.r),sy=v=>H-m.b-(v-lo)/(hi-lo||1)*(H-m.t-m.b);
+for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;el('line',{x1:m.l,x2:W-m.r,y1:sy(v),y2:sy(v),class:'ax'},svg);el('text',{x:m.l-4,y:sy(v)+3,'text-anchor':'end',class:'tx'},svg).textContent=v.toFixed(o.dec||0)}
+[0,10,20].forEach(i=>el('text',{x:sx(i),y:H-6,'text-anchor':'middle',class:'tx'},svg).textContent=i*100);
+series.forEach(s=>{el('path',{d:s.d.map((v,i)=>(i?'L':'M')+sx(i).toFixed(1)+' '+sy(v).toFixed(1)).join(''),class:'ln',pathLength:1,stroke:s.c,'stroke-dasharray':s.dash||1},svg)});
+if(series.length===1){const s=series[0],p0=s.d.map((v,i)=>sx(i).toFixed(1)+' '+sy(v).toFixed(1));el('path',{d:'M'+p0.join('L')+`L${sx(20)} ${H-m.b}L${sx(0)} ${H-m.b}Z`,fill:s.c,'fill-opacity':.1,class:'area'},svg);const l=s.d.length-1;el('circle',{cx:sx(l),cy:sy(s.d[l]),r:3.5,fill:s.c,class:'dot'},svg)}
+svg.parentNode.classList.remove('draw');void svg.offsetWidth;!RM&&svg.parentNode.classList.add('draw')}
+function bars(svg,items){svg.innerHTML='';items.forEach((b,i)=>{const y=20+i*52;el('text',{x:0,y:y,class:'tx'},svg).textContent=b.n;
+el('rect',{x:0,y:y+8,width:310,height:14,rx:7,fill:'rgba(255,255,255,.07)'},svg);
+const r=el('rect',{x:0,y:y+8,width:0,height:14,rx:7,fill:b.c},svg);r.style.transition='width .6s';requestAnimationFrame(()=>r.setAttribute('width',Math.max(2,310*b.v)));
+el('text',{x:310,y:y,'text-anchor':'end',class:'tx'},svg).textContent=(b.v*100).toFixed(0)+'%'})}
+const SC=[{n:'Conservador',p:{T:20,dod:40,soc:50,days:180},c:'#36F5A5'},{n:'Típico',p:{T:25,dod:80,soc:80,days:180},c:'#00D9FF'},{n:'Severo',p:{T:40,dod:100,soc:100,days:180},c:'#FF5364'}];
+$('#lg4').innerHTML=SC.map(s=>`<span style="--c:${s.c}">${s.n}</span>`).concat('<span style="--c:#FFB547">Atual</span>').join('');
+const cnt=(id,v,f)=>{const e=$(id),a=e._v??0,t0=performance.now();e._v=v;if(RM){e.textContent=f(v);return}const st=n=>{const k=Math.min(1,(n-t0)/700),x=a+(v-a)*(1-(1-k)**3);e.textContent=f(x);k<1&&requestAnimationFrame(st)};requestAnimationFrame(st)};
+function update(){const L=loss(P,P.n),soh=100*(1-L.tot),R=res(P,L);
+cnt('#k-soh',soh,v=>v.toFixed(1)+'%');cnt('#k-cyc',P.n,v=>Math.round(v));cnt('#k-cap',2*(1-L.tot),v=>v.toFixed(2)+' Ah');cnt('#k-res',R,v=>v.toFixed(1)+' mΩ');SP=Math.max(.3,1+(P.T-25)/50)*(1-L.tot*.5);
+$('#sei').setAttribute('x',305-L.tot*40);$('#sei').setAttribute('width',6+L.tot*40);$('#seilab').setAttribute('x',308-L.tot*20);
+$('#an').style.opacity=1-L.tot*.8;$('#ca').style.opacity=1-L.tot*.5;
+plot($('#c1'),[{d:curve(P,l=>100*(1-l.tot)),c:'#00D9FF'}],{min:50,max:100});
+plot($('#c2'),[{d:curve(P,l=>res(P,l)),c:'#36F5A5'}],{dec:0});
+const a1=$('#a1'),a2=$('#a2');a1.textContent=soh<=70?'Fim de vida no critério da NASA (perda de 30%)':soh<80?'Abaixo de 80%: critério comum na indústria':'';a1.style.color='var(--rd)';
+a2.textContent=P.T<10?'Frio: resistência elevada':R>50?'Resistência muito alta':'';a2.style.color='var(--am)';
+const t=L.tot||1e-9;bars($('#c3'),[{n:'SEI e perda de lítio',v:Math.min(1,(L.cal+L.cyc*.4)/t),c:'#FFB547'},{n:'Estresse mecânico e cátodo',v:L.cyc*.6/t,c:'#00D9FF'},{n:'Depósito de lítio a frio',v:L.cold/t,c:'#FF5364'}]);
+plot($('#c4'),SC.map(s=>({d:curve(s.p,l=>100*(1-l.tot)).map((v,i)=>v),c:s.c})).concat({d:curve(P,l=>100*(1-l.tot)),c:'#FFB547',dash:'.05 .03'}),{min:50,max:100})}
+/* ---------- controles ---------- */
+const CT=[['T','Temperatura','°C',-10,50,1],['n','Ciclos de carga','',0,2000,50],['dod','Profundidade de descarga','%',10,100,5],['soc','Estado de carga (armazenado)','%',0,100,5],['days','Tempo de armazenamento','dias',0,720,30]];
+$('#ctls').innerHTML=CT.map(c=>`<div class="ctl"><label for="s-${c[0]}">${c[1]}<b id="v-${c[0]}"></b></label><input id="s-${c[0]}" type="range" min="${c[3]}" max="${c[4]}" step="${c[5]}" value="${P[c[0]]}"></div>`).join('')+'<button class="btn" id="rst">Restaurar padrão</button>';
+const D={...P};
+function sync(){CT.forEach(c=>{const s=$('#s-'+c[0]);s.value=P[c[0]];s.style.setProperty('--p',(P[c[0]]-c[3])/(c[4]-c[3])*100+'%');$('#v-'+c[0]).textContent=P[c[0]]+' '+c[2]})}
+CT.forEach(c=>$('#s-'+c[0]).oninput=e=>{P[c[0]]=+e.target.value;sync();update()});
+$('#rst').onclick=()=>{Object.assign(P,D);sync();update()};
+/* ---------- evidências ---------- */
+const EV=[
+['001','Camada SEI','Película que se forma no ânodo e consome lítio a cada recarga.','Química do ânodo','#00D9FF',.8,'A SEI nasce quando o eletrólito é reduzido na superfície do grafite durante as primeiras cargas. Ela protege o ânodo, mas continua crescendo com calor e ciclos, o que consome lítio e dificulta a passagem dos íons.','A SEI é necessária: sem ela, o eletrólito se decomporia sem parar.'],
+['002','Perda de lítio ciclável','Íons presos em reações paralelas deixam de armazenar carga.','Inventário de lítio','#00D9FF',.7,'Todo lítio fixado na SEI ou em depósitos metálicos sai do vai-e-vem entre os eletrodos. A capacidade cai porque há menos íons disponíveis, mesmo com os materiais intactos.','Perda de lítio costuma dominar a queda de capacidade nos primeiros ciclos.'],
+['003','Degradação do eletrólito','Solventes e sais se decompõem com calor e tensão alta.','Química do eletrólito','#FFB547',.45,'Em altas temperaturas ou tensões, o solvente oxida no cátodo e o sal libera produtos ácidos. Surgem gases e compostos que atacam os eletrodos.','Gases podem inchar a célula, um sinal de alerta de segurança.'],
+['004','Alterações no cátodo','Rachaduras e perda de estrutura reduzem os sítios para o lítio.','Materiais do cátodo','#00D9FF',.55,'O vai-e-vem de íons expande e contrai o cristal. Com o tempo surgem microfissuras e dissolução de metais de transição, que migram para o ânodo.','Tensões elevadas aceleram esse desgaste.'],
+['005','Influência da temperatura','Calor acelera reações; frio favorece depósito de lítio.','Condições de uso','#FFB547',.9,'Calor acelera crescimento da SEI e decomposição do eletrólito. Carregar no frio pode depositar lítio metálico sobre o grafite, o que remove lítio útil e eleva o risco.','Regra de bolso: cerca de dobra a velocidade de reações a cada 10 °C.'],
+['006','Resistência interna','Mais resistência significa mais calor e menos potência.','Desempenho elétrico','#00D9FF',.6,'SEI espessa, contatos degradados e eletrólito empobrecido aumentam a resistência. Parte da energia vira calor, a tensão cai sob carga e o aparelho desliga antes.','Resistência é medida por pulsos de corrente ou espectroscopia de impedância.']];
+$('#cards').innerHTML=EV.map((e,i)=>`<button class="panel card" data-i="${i}" style="--c:${e[4]}" aria-label="Abrir evidência ${e[0]}: ${e[1]}"><span class="id">EVIDÊNCIA ${e[0]}</span><h3>${e[1]}</h3><p>${e[2]}</p><span class="tag">${e[3]}</span><div class="meter"><i data-w="${e[5]*100}"></i></div><span class="go">Abrir investigação</span></button>`).join('');
+document.querySelectorAll('.card').forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')};
+c.onclick=()=>{const e=EV[c.dataset.i];$('#dbody').innerHTML=`<span class="num" style="color:${e[4]}">EVIDÊNCIA ${e[0]} · ${e[3]}</span><h3>${e[1]}</h3><p>${e[6]}</p><p class="fact">${e[7]}</p><p class="mut" style="font-size:13px">Indicador de relevância ilustrativo, não medido.</p>`;$('#dlg').showModal()}});
+$('#dx').onclick=()=>$('#dlg').close();$('#dlg').onclick=e=>{if(e.target.id==='dlg')e.target.close()};
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.meter i').forEach(m=>m.style.width=m.dataset.w+'%')}}),{threshold:.2}).observe($('#cards'));
+/* ---------- navegação ---------- */
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>$(a.getAttribute('href')));
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%';let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
+const rv=[...document.querySelectorAll('.hero>div>*,h2,.lead,.card,.lab .panel,.note')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;io.unobserve(t);t.classList.add('in');setTimeout(()=>{t.classList.remove('rv','in');t.style.removeProperty('--d')},1400)}}),{threshold:.12});
+rv.forEach((e,i)=>{e.classList.add('rv');e.style.setProperty('--d',(i%4)*.09+'s');io.observe(e)});
+sync();update();
+</script></body></html>
